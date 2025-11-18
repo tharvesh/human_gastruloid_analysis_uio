@@ -15,7 +15,7 @@ This repository contains the end-to-end workflows used to process, quality-contr
 ## Software & Data Requirements
 
 - R ≥ 4.3 (scripts reference cluster modules using 4.3.0).
-- Core packages: `Seurat`, `dplyr`, `patchwork`, `ggplot2`, `dittoSeq`, `here`, `scDblFinder`, `SingleCellExperiment`, `clusterProfiler`, `org.Hs.eg.db`, `enrichplot`, `sumoscrnaseq`, `loupeR`.
+- Core packages: `Seurat`, `dplyr`, `patchwork`, `ggplot2`, `dittoSeq`, `here`, `scDblFinder`, `SingleCellExperiment`, `clusterProfiler`, `org.Hs.eg.db`, `enrichplot`, `sumoscrnaseq`, `loupeR`, `scuttle`, `DESeq2`, `tidyr`, `gprofiler2`, `cowplot`, `ggrepel`, `RColorBrewer`, `pheatmap`, `scater`.
 - All scripts assume execution from the project root so relative paths resolve 
 - Input matrices and metadata live under `data/ScRNAseq/individual_raw_counts/` and `data/ScRNAseq/aggregated/`; keep directory names unchanged or adjust path variables at the top of each script.
 
@@ -40,6 +40,8 @@ This repository contains the end-to-end workflows used to process, quality-contr
 - `201_integrate_samples_by_day.R` – re-integrates samples grouped by experimental day, mirroring the 100-level workflow; outputs in `201_integrate_samples_by_day/`.
 - `202_transfer_labels_lanner_by_day.R` – label transfer for day-based integrations (`202_transfer_labels_lanner_by_day/`).
 - `301_transfer_labels_2d_samples.R` and the accompanying `301_transfer_labels_2d_samples/` directory – label transfer focusing on 2D data subsets; `301_label_transfer_summary.txt` captures high-level results.
+- `301_2d_samples_pseudobulk.R` – builds pseudobulk matrices from 2D label-transferred objects, performs DESeq2 differential expression analysis across condition pairs, and writes results to `301_2d_samples_pseudobulk/` (CSVs, DESeq2 objects, enrichment outputs).
+- `301_2d_samples_pseudobulk_analysis.R` – comprehensive downstream analysis of 2D pseudobulk results: generates volcano plots, heatmaps, PCA visualizations, and GO enrichment analysis (via gprofiler2) for upregulated genes; outputs combined PCA across all conditions in `301_2d_samples_pseudobulk/pca_combined/`.
 
 ### Stage 400 – Downstream Summaries & Pseudobulk
 - `401_create_combined_pca.R` and `401_pca_combined/` – aggregated PCA diagnostics across integrations.
@@ -81,4 +83,4 @@ This repository contains the end-to-end workflows used to process, quality-contr
 - `107_README_server_instructions.md` – detailed HPC instructions (Slurm-focused, adaptable to other schedulers).
 - PDFs inside the numbered output folders illustrate expected figures for QC, integration, and pseudobulk differential analyses.
 
-Last updated: 2025-11-07 16:00 UTC
+Last updated: 2025-11-17
